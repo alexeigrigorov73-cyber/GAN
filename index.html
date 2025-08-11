@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Григоров Алексей - Управление проектами и стратегия</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #2980b9;
+            --text-color: #333;
+            --light-color: #ecf0f1;
+            --border-color: #ddd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .name-title {
+            flex: 1;
+            padding: 0 30px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        h1:hover {
+            color: var(--accent-color);
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            color: var(--light-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .contact-item i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        
+        .divider {
+            height: 2px;
+            background-color: var(--accent-color);
+            margin: 20px 0;
+        }
+        
+        section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 20px 0 10px;
+        }
+        
+        .job, .education-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 3px solid var(--accent-color);
+            transition: all 0.3s;
+        }
+        
+        .job:hover, .education-item:hover {
+            background-color: rgba(41, 128, 185, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .job-header, .education-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .date {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+        
+        .position {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        li:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .competencies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .competency {
+            flex: 1;
+            min-width: 250px;
+            transition: all 0.3s;
+        }
+        
+        .competency:hover {
+            transform: scale(1.02);
+        }
+        
+        .competency h3 {
+            color: var(--accent-color);
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tag {
+            background-color: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .tag:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideDown 0.3s;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Анимации для секций */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animated-section {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-img {
+                margin-bottom: 20px;
+            }
+            
+            .name-title {
+                padding: 0;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .job-header, .education-header {
+                flex-direction: column;
+            }
+            
+            .date {
+                margin-top: 5px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <img src="profile.jpg" alt="Григоров Алексей" class="profile-img" onclick="openModal('profile-modal')">
+            <div class="name-title">
+                <h1 onclick="openModal('name-modal')">ГРИГОРОВ АЛЕКСЕЙ</h1>
+                <div class="title">Управление проектами | Стратегия | Управление рисками | Цифровая трансформация</div>
+                <div class="contact-info">
+                    <div class="contact-item" onclick="openModal('phone-modal')">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 916 237 20 80</span>
+                    </div>
+                    <div class="contact-item" onclick="openModal('email-modal')">
+                        <i class="fas fa-envelope"></i>
+                        <span>grigorov1@yandex.ru</span>
+                    </div>
+                    <div class="contact-item" onclick="openModal('location-modal')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Москва</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="animated-section delay-1" onclick="openModal('summary-modal')">
+            <h2>ПРОФЕССИОНАЛЬНОЕ САММАРИ</h2>
+            <p>Менеджер уровня C-Suite с опытом работы 35+ лет в управление проектами, стратегическом планирование, управлении рисками и цифровой трансформации. Вижу картину бизнеса комплексно и помогаю собственнику и ТОП менеджменту принимать решения на базе проверенной аналитики. Умею выстраивать процессы, команду и систему из разрозненных данных.</p>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <section class="animated-section delay-2" onclick="openModal('competencies-modal')">
+            <h2>КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ</h2>
+            <div class="competencies">
+                <div class="competency">
+                    <h3>Управление проектами</h3>
+                    <div class="tags">
+                        <span class="tag">Управление проектами</span>
+                        <span class="tag">Инвестиционный анализ</span>
+                        <span class="tag">Финансовое моделирование</span>
+                        <span class="tag">Бюджетирование</span>
+                        <span class="tag">Оценка эффективности проектов</span>
+                        <span class="tag">Реализация проектов</span>
+                        <span class="tag">Управление командами</span>
+                        <span class="tag">Реструктуризация</span>
+                    </div>
+                </div>
+                
+                <div class="competency">
+                    <h3>Стратегия</h3>
+                    <div class="tags">
+                        <span class="tag">Стратегическое планирование</span>
+                        <span class="tag">Оценка рынков</span>
+                        <span class="tag">Подготовка материалов для C-level</span>
+                    </div>
+                </div>
+                
+                <div class="competency">
+                    <h3>Управление рисками</h3>
+                    <div class="tags">
+                        <span class="tag">Идентификация рисков</span>
+                        <span class="tag">Анализ рисков</span>
+                        <span class="tag">Оценка рисков</span>
+                        <span class="tag">Обработка рисков</span>
+                        <span class="tag">Мониторинг рисков</span>
+                    </div>
+                </div>
+                
+                <div class="competency">
+                    <h3>Цифровая трансформация</h3>
+                    <div class="tags">
+                        <span class="tag">IDEF0</span>
+                        <span class="tag">Lotus Notes</span>
+                        <span class="tag">Битрикс24</span>
+                        <span class="tag">ELMA</span>
+                        <span class="tag">DataLens</span>
+                        <span class="tag">Power Bi</span>
+                        <span class="tag">BIM</span>
+                        <span class="tag">AI</span>
+                        <span class="tag">Big Data</span>
+                        <span class="tag">Cloud</span>
+                        <span class="tag">IoT</span>
+                        <span class="tag">RPA</span>
+                        <span class="tag">Блокчейн</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <section class="animated-section delay-3" onclick="openModal('experience-modal')">
+            <h2>ОПЫТ РАБОТЫ</h2>
+            
+            <div class="job" onclick="openModal('job1-modal')">
+                <div class="job-header">
+                    <span class="company">Консультант, советник (частным образом)</span>
+                    <span class="date">2024 — по настоящее время</span>
+                </div>
+                <div class="position">Москва</div>
+                <ul>
+                    <li>Консультирование по вопросам управления проектами, стратегии, управления рисками и цифровой трансформации строительных и охранных холдингов.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job2-modal')">
+                <div class="job-header">
+                    <span class="company">Холдинг АО «Альмакор»</span>
+                    <span class="date">2022 — 2024</span>
+                </div>
+                <div class="position">Советник основателя Холдинга; Заместитель генерального директора по экономической безопасности — Директор департамента экономической безопасности</div>
+                <ul>
+                    <li>Инфраструктурное строительство (https://almacor-group.ru/)</li>
+                    <li>Служба корпоративной защиты, Служба проверок и расследований, Служба внутреннего аудита, 11 сотрудников, создание Департамента с «нуля».</li>
+                    <li>Реструктуризация Холдинга, управление коллективом до 5 000 человек и производственными процессами.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job3-modal')">
+                <div class="job-header">
+                    <span class="company">ООО «ПРИМАВЕРА»</span>
+                    <span class="date">2020 — 2021</span>
+                </div>
+                <div class="position">Генеральный директор</div>
+                <ul>
+                    <li>Рекламное агентство, http://primavera.aero/, Эксклюзивный оператор по рекламе в Международном аэропорту Жуковский</li>
+                    <li>Разработка коммуникационной стратегии / стратегическое и тактическое медиапланирование / медиасервис / медиабаинг / исследования и аналитика / эконометрическое моделирование / digital / специальные проекты.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job4-modal')">
+                <div class="job-header">
+                    <span class="company">Политическая партия «Российская экологическая партия «Зелёные»</span>
+                    <span class="date">2021</span>
+                </div>
+                <div class="position">Помощник Исполнительного секретаря Президиума Центрального Совета партии; Спонсор Партии</div>
+                <ul>
+                    <li>Выборы депутатов Государственной думы Российской Федерации VIII созыва;</li>
+                    <li>Выборы депутатов Законодательных собраний субъектов РФ.</li>
+                    <li>Контроль и координация размещения предвыборной агитации в СМИ.</li>
+                    <li>Разработка материалов агитации / стратегическое и тактическое медиапланирование / медиасервис / креатив / производство материалов — рекламные ролики, печатные материалы.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job5-modal')">
+                <div class="job-header">
+                    <span class="company">ООО «ЦЕНТР МИАСТРОЙ»</span>
+                    <span class="date">2019 — 2021</span>
+                </div>
+                <div class="position">Директор по развитию, соучредитель</div>
+                <ul>
+                    <li>Создание собственной торговой марки автомоечного бытового и промышленного оборудования на базе итальянских производителей.</li>
+                    <li>Проект создавался при участии и поддержки Итало-Российской торговой палаты и лично Винченцо Трани Президентом ИРТП и собственником Делимобиль.</li>
+                    <li>Проект осуществлялся на территории России и Казахстана. Проект "заморожен" из-за пандемии.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job6-modal')">
+                <div class="job-header">
+                    <span class="company">ИП Григоров А.Н.</span>
+                    <span class="date">2015 — 2021</span>
+                </div>
+                <div class="position">Консультант, советник</div>
+                <ul>
+                    <li>Консультирование по вопросам коммерческой деятельности, управления и банкротству - работы оказывались торговым сетям, ресторанам, пищевым производствам, мясным заводам, охранным холдингам.</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job7-modal')">
+                <div class="job-header">
+                    <span class="company">ООО «СИМБИОЗ»</span>
+                    <span class="date">2015 — 2016</span>
+                </div>
+                <div class="position">Генеральный директор, соучредитель</div>
+                <ul>
+                    <li>Развитие фермерских хозяйств, г. Санкт-Петербург</li>
+                    <li>Поиск, покупка и реструктуризация подходящих фермерских хозяйств на территории Ленинградской и Смоленской областей для выращивания сельхозкультур, восстановления молочных ферм.</li>
+                    <li>Деятельность прекращена из-за санкций (партнер гражданин Финляндии принял решение о ликвидации компании).</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job8-modal')">
+                <div class="job-header">
+                    <span class="company">НО «Ассоциация предприятий безопасности «Группа Р»</span>
+                    <span class="date">2010 — 2013</span>
+                </div>
+                <div class="position">Вице-президент по развитию и работе с клиентами</div>
+                <ul>
+                    <li>Систематизация работы с существующими клиентами (около 120); поиск и привлечение новых клиентов (около 40, в том числе мировые и всероссийские бренды, работа по всей территории России);</li>
+                    <li>Разработка и реализация концепции позиционирования компании; разработка и реализация информационной политики (PR), развитие продаж (формирование коммерческого отдела «с нуля»), разработка новых продуктов, поиск и организация выхода на новые рынки и новые сегменты, взаимодействие с органами власти (GR);</li>
+                    <li>Осуществление консультирования и подготовки рекомендаций иностранным заказчикам по вопросам правомерной защиты от противоправных посягательств (информационная безопасность и риск менеджмент).</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job9-modal')">
+                <div class="job-header">
+                    <span class="company">ООО ЧОП «Группа Р — Регион»</span>
+                    <span class="date">2007 — 2010</span>
+                </div>
+                <div class="position">Генеральный директор</div>
+                <ul>
+                    <li>Создание охранного предприятия с учётом требований иностранных заказчиков (клиентоориентированность и в соответствии с ИСО 9001:2000)</li>
+                    <li>Внедрение современных технологий управления компанией (в соответствии с ИСО 9001:2000)</li>
+                    <li>Взаимодействие с правоохранительными органами, с прокуратурой и ФСБ</li>
+                    <li>Координация, контроль, руководство личным составом (около 2 000 сотрудников).</li>
+                </ul>
+            </div>
+            
+            <div class="job" onclick="openModal('job10-modal')">
+                <div class="job-header">
+                    <span class="company">УК «Основа»</span>
+                    <span class="date">2002 — 2006</span>
+                </div>
+                <div class="position">Заместитель руководителя инвестиционного департамента; менеджер проекта</div>
+                <ul>
+                    <li>Управление проектами приобретения земельных активов в МО, промышленных предприятий и коммерческой недвижимости (в Москве, МО и на территории России).</li>
+                    <li>Обоснование привлекательности инвестиционных проектов, формирование бюджетов и управленческой отчётности.</li>
+                    <li>Работа с госструктурами, взаимодействие с правоохранительными органами, органами судебной и исполнительной власти и СМИ, ведение переговоров с собственниками и руководителями предприятий, разработка и утверждение юридических и финансовых схем сделок по приобретению активов, согласование и утверждение схем с акционерами холдинга, самостоятельное освоение крупных бюджетов (до 15 млн. у.е.).</li>
+                    <li>Реструктуризация компаний, управление коллективом до 5 000 человек и производственными процессами.</li>
+                    <li>Реализовано 40 проектов с общим финансовым результатом более 3 млрд. у.е.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <section class="animated-section delay-4" onclick="openModal('education-modal')">
+            <h2>ОБРАЗОВАНИЕ</h2>
+            
+            <div class="education-item" onclick="openModal('edu1-modal')">
+                <div class="education-header">
+                    <span class="company">Академия народного хозяйства при Правительстве РФ</span>
+                    <span class="date">2008 — 2009</span>
+                </div>
+                <div class="position">Факультет - Высшая Школа Корпоративного Управления, Программа Executive MBA "Евроменеджмент - МВА для руководителей"</div>
+                <ul>
+                    <li>Курс: «Аутсорсинг и делегирование полномочий в деятельности компаний»</li>
+                </ul>
+            </div>
+            
+            <div class="education-item" onclick="openModal('edu2-modal')">
+                <div class="education-header">
+                    <span class="company">Российский институт социальных связей</span>
+                    <span class="date">1994 — 1996</span>
+                </div>
+                <div class="position">Экономический факультет, Специальность: «Менеджмент», Специалист по управлению финансами</div>
+            </div>
+            
+            <div class="education-item" onclick="openModal('edu3-modal')">
+                <div class="education-header">
+                    <span class="company">Московский институт народного хозяйства им. Г.В. Плеханова</span>
+                    <span class="date">1990 — 1992</span>
+                </div>
+                <div class="position">Общеэкономический факультет</div>
+            </div>
+            
+            <div class="education-item" onclick="openModal('language-modal')">
+                <div class="position">English - conversational</div>
+            </div>
+        </section>
+    </div>
+    
+    <footer class="animated-section delay-5" onclick="openModal('footer-modal')">
+        <div class="container">
+            <p>© 2025 Григоров Алексей. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('profile-modal')">&times;</span>
+            <h2>Григоров Алексей</h2>
+            <img src="profile.jpg" alt="Григоров Алексей" style="width: 200px; height: 200px; border-radius: 50%; display: block; margin: 20px auto;">
+            <p>Менеджер уровня C-Suite с опытом работы 35+ лет в управление проектами, стратегическом планирование, управлении рисками и цифровой трансформации.</p>
+        </div>
+    </div>
+
+    <div id="name-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('name-modal')">&times;</span>
+            <h2>Григоров Алексей</h2>
+            <p>Профессиональный менеджер с многолетним опытом работы в различных отраслях.</p>
+        </div>
+    </div>
+
+    <div id="phone-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('phone-modal')">&times;</span>
+            <h2>Контактный телефон</h2>
+            <p><i class="fas fa-phone"></i> +7 916 237 20 80</p>
+            <p>Доступен для звонков с 9:00 до 18:00 по московскому времени.</p>
+        </div>
+    </div>
+
+    <div id="email-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('email-modal')">&times;</span>
+            <h2>Электронная почта</h2>
+            <p><i class="fas fa-envelope"></i> grigorov1@yandex.ru</p>
+            <p>Отвечаю на письма в течение 24 часов.</p>
+        </div>
+    </div>
+
+    <div id="location-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('location-modal')">&times;</span>
+            <h2>Местоположение</h2>
+            <p><i class="fas fa-map-marker-alt"></i> Москва, Россия</p>
+            <p>Готов к командировкам и удаленной работе.</p>
+        </div>
+    </div>
+
+    <div id="summary-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('summary-modal')">&times;</span>
+            <h2>ПРОФЕССИОНАЛЬНОЕ САММАРИ</h2>
+            <p>Менеджер уровня C-Suite с опытом работы 35+ лет в управление проектами, стратегическом планирование, управлении рисками и цифровой трансформации. Вижу картину бизнеса комплексно и помогаю собственнику и ТОП менеджменту принимать решения на базе проверенной аналитики. Умею выстраивать процессы, команду и систему из разрозненных данных.</p>
+            <p>Основные направления деятельности:</p>
+            <ul>
+                <li>Разработка и реализация стратегий развития компаний</li>
+                <li>Управление крупными проектами и командами</li>
+                <li>Оптимизация бизнес-процессов</li>
+                <li>Цифровая трансформация предприятий</li>
+                <li>Управление рисками и экономической безопасностью</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="competencies-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('competencies-modal')">&times;</span>
+            <h2>КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ</h2>
+            
+            <h3>Управление проектами</h3>
+            <p>Полный цикл управления проектами от инициации до закрытия. Опыт управления проектами с бюджетом до 3 млрд. у.е. и командами до 5 000 человек.</p>
+            <ul>
+                <li>Инвестиционный анализ и финансовое моделирование</li>
+                <li>Бюджетирование и контроль затрат</li>
+                <li>Оценка эффективности проектов</li>
+                <li>Реструктуризация бизнеса</li>
+            </ul>
+            
+            <h3>Стратегия</h3>
+            <p>Разработка и реализация стратегий развития компаний в различных отраслях.</p>
+            <ul>
+                <li>Анализ рынков и конкурентной среды</li>
+                <li>Подготовка презентационных материалов для топ-менеджмента</li>
+                <li>Стратегическое планирование на 3-5 лет</li>
+            </ul>
+            
+            <h3>Управление рисками</h3>
+            <p>Комплексный подход к управлению рисками на предприятии.</p>
+            <ul>
+                <li>Идентификация и анализ рисков</li>
+                <li>Разработка мер по минимизации рисков</li>
+                <li>Мониторинг и контроль рисков</li>
+            </ul>
+            
+            <h3>Цифровая трансформация</h3>
+            <p>Опыт внедрения современных цифровых технологий в бизнес-процессы.</p>
+            <ul>
+                <li>Внедрение CRM и ERP систем (Битрикс24, ELMA)</li>
+                <li>Аналитика данных (Power BI, DataLens)</li>
+                <li>Использование BIM в строительстве</li>
+                <li>Применение AI, Big Data, IoT технологий</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="experience-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('experience-modal')">&times;</span>
+            <h2>ОПЫТ РАБОТЫ</h2>
+            <p>Более 35 лет профессионального опыта в различных отраслях, включая:</p>
+            <ul>
+                <li>Консалтинг и управленческое консультирование</li>
+                <li>Строительство и девелопмент</li>
+                <li>Реклама и маркетинг</li>
+                <li>Политика и GR</li>
+                <li>Сельское хозяйство</li>
+                <li>Охранный бизнес</li>
+                <li>Инвестиции и финансы</li>
+            </ul>
+            <p>Подробный опыт работы представлен в соответствующих разделах резюме.</p>
+        </div>
+    </div>
+
+    <!-- Модальные окна для каждого места работы -->
+    <div id="job1-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job1-modal')">&times;</span>
+            <h2>Консультант, советник (частным образом)</h2>
+            <p><strong>Период:</strong> 2024 — по настоящее время</p>
+            <p><strong>Местоположение:</strong> Москва</p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Консультирование собственников и топ-менеджеров строительных и охранных холдингов по вопросам управления проектами, стратегического планирования, управления рисками и цифровой трансформации.</li>
+                <li>Разработка и внедрение систем управления проектами.</li>
+                <li>Оптимизация бизнес-процессов и организационных структур.</li>
+                <li>Проведение аудитов и due diligence.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job2-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job2-modal')">&times;</span>
+            <h2>Холдинг АО «Альмакор»</h2>
+            <p><strong>Должность:</strong> Советник основателя Холдинга; Заместитель генерального директора по экономической безопасности — Директор департамента экономической безопасности</p>
+            <p><strong>Период:</strong> 2022 — 2024</p>
+            <p><strong>Сайт компании:</strong> <a href="https://almacor-group.ru/" target="_blank">almacor-group.ru</a></p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Создание Департамента экономической безопасности с "нуля", включая Службу корпоративной защиты, Службу проверок и расследований и Службу внутреннего аудита (11 сотрудников).</li>
+                <li>Руководство процессом реструктуризации Холдинга, управление коллективом до 5 000 человек и производственными процессами.</li>
+                <li>Разработка и внедрение системы управления рисками и экономической безопасностью.</li>
+                <li>Координация взаимодействия с правоохранительными органами и государственными структурами.</li>
+                <li>Проведение внутренних расследований и аудитов.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job3-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job3-modal')">&times;</span>
+            <h2>ООО «ПРИМАВЕРА»</h2>
+            <p><strong>Должность:</strong> Генеральный директор</p>
+            <p><strong>Период:</strong> 2020 — 2021</p>
+            <p><strong>Сайт компании:</strong> <a href="http://primavera.aero/" target="_blank">primavera.aero</a></p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Руководство рекламным агентством, эксклюзивным оператором по рекламе в Международном аэропорту Жуковский.</li>
+                <li>Разработка и реализация коммуникационной стратегии компании.</li>
+                <li>Стратегическое и тактическое медиапланирование.</li>
+                <li>Организация медиабаинга и медиасервиса.</li>
+                <li>Проведение маркетинговых исследований и аналитики.</li>
+                <li>Разработка и внедрение эконометрических моделей.</li>
+                <li>Управление digital-направлением и специальными проектами.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job4-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job4-modal')">&times;</span>
+            <h2>Политическая партия «Российская экологическая партия «Зелёные»</h2>
+            <p><strong>Должность:</strong> Помощник Исполнительного секретаря Президиума Центрального Совета партии; Спонсор Партии</p>
+            <p><strong>Период:</strong> 2021</p>
+            <p><strong>Ссылка:</strong> <a href="https://ru.wikipedia.org/wiki/Зелёные_(Россия)" target="_blank">Wikipedia</a></p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Участие в организации выборов депутатов Государственной думы Российской Федерации VIII созыва.</li>
+                <li>Координация выборов депутатов Законодательных собраний субъектов РФ.</li>
+                <li>Контроль и координация размещения предвыборной агитации в СМИ.</li>
+                <li>Разработка материалов агитации и стратегическое медиапланирование.</li>
+                <li>Организация медиасервиса и производство рекламных материалов (ролики, печатная продукция).</li>
+                <li>Креативное руководство предвыборной кампанией.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job5-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job5-modal')">&times;</span>
+            <h2>ООО «ЦЕНТР МИАСТРОЙ»</h2>
+            <p><strong>Должность:</strong> Директор по развитию, соучредитель</p>
+            <p><strong>Период:</strong> 2019 — 2021</p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Создание собственной торговой марки автомоечного бытового и промышленного оборудования на базе итальянских производителей.</li>
+                <li>Организация производства, дистрибуции и сервисного обслуживания оборудования под собственной торговой маркой.</li>
+                <li>Разработка и подписание договоров с итальянскими производителями.</li>
+                <li>Сотрудничество с Итало-Российской торговой палатой под руководством Винченцо Трани.</li>
+                <li>Развитие проекта на территории России и Казахстана.</li>
+                <li>Приостановка проекта из-за пандемии COVID-19.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job6-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job6-modal')">&times;</span>
+            <h2>ИП Григоров А.Н.</h2>
+            <p><strong>Должность:</strong> Консультант, советник</p>
+            <p><strong>Период:</strong> 2015 — 2021</p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Консультирование компаний различных отраслей по вопросам коммерческой деятельности и управления.</li>
+                <li>Работа с торговыми сетями: оптимизация бизнес-процессов, повышение эффективности.</li>
+                <li>Консультации для ресторанов: разработка концепций, управление заведениями.</li>
+                <li>Работа с пищевыми производствами и мясными заводами: реструктуризация, повышение рентабельности.</li>
+                <li>Консультирование охранных холдингов: управление рисками, экономическая безопасность.</li>
+                <li>Поддержка компаний в процедурах банкротства.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job7-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job7-modal')">&times;</span>
+            <h2>ООО «СИМБИОЗ»</h2>
+            <p><strong>Должность:</strong> Генеральный директор, соучредитель</p>
+            <p><strong>Период:</strong> 2015 — 2016</p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Развитие фермерских хозяйств в Санкт-Петербурге и регионах.</li>
+                <li>Поиск, оценка и приобретение фермерских хозяйств в Ленинградской и Смоленской областях.</li>
+                <li>Реструктуризация приобретенных сельхозпредприятий.</li>
+                <li>Организация выращивания сельскохозяйственных культур.</li>
+                <li>Восстановление и модернизация молочных ферм.</li>
+                <li>Прекращение деятельности из-за санкций и решения финского партнера о ликвидации компании.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job8-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job8-modal')">&times;</span>
+            <h2>НО «Ассоциация предприятий безопасности «Группа Р»</h2>
+            <p><strong>Должность:</strong> Вице-президент по развитию и работе с клиентами</p>
+            <p><strong>Период:</strong> 2010 — 2013</p>
+            <p><strong>Сайт компании:</strong> <a href="http://www.gruppa-r.ru" target="_blank">gruppa-r.ru</a></p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Систематизация работы с существующей клиентской базой (около 120 клиентов).</li>
+                <li>Привлечение новых клиентов (около 40, включая мировые и всероссийские бренды).</li>
+                <li>Разработка и реализация концепции позиционирования компании на рынке.</li>
+                <li>Формирование информационной политики (PR) и стратегии продвижения.</li>
+                <li>Создание коммерческого отдела "с нуля" и развитие продаж.</li>
+                <li>Разработка новых продуктов и услуг для рынка безопасности.</li>
+                <li>Выход на новые рынки и сегменты.</li>
+                <li>Взаимодействие с органами власти (GR).</li>
+                <li>Консультирование иностранных заказчиков по вопросам информационной безопасности и риск-менеджмента.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job9-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job9-modal')">&times;</span>
+            <h2>ООО ЧОП «Группа Р — Регион»</h2>
+            <p><strong>Должность:</strong> Генеральный директор</p>
+            <p><strong>Период:</strong> 2007 — 2010</p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Создание охранного предприятия с учетом требований иностранных заказчиков.</li>
+                <li>Внедрение системы менеджмента качества в соответствии с ISO 9001:2000.</li>
+                <li>Разработка клиентоориентированных услуг и стандартов обслуживания.</li>
+                <li>Внедрение современных технологий управления компанией.</li>
+                <li>Взаимодействие с правоохранительными органами, прокуратурой и ФСБ.</li>
+                <li>Координация, контроль и руководство личным составом (около 2 000 сотрудников).</li>
+                <li>Обеспечение экономической безопасности клиентов.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="job10-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('job10-modal')">&times;</span>
+            <h2>УК «Основа»</h2>
+            <p><strong>Должность:</strong> Заместитель руководителя инвестиционного департамента; менеджер проекта</p>
+            <p><strong>Период:</strong> 2002 — 2006</p>
+            <p><strong>Связанные компании:</strong> 
+                <a href="http://www.absrealty.ru" target="_blank">Абсолют</a>, 
+                <a href="http://www.psngroup.ru" target="_blank">Промсвязьбанк</a>, 
+                <a href="http://www.alm-development.ru" target="_blank">АЛМ Девелопмент</a>, 
+                <a href="http://www.rdigroup.ru" target="_blank">RDI Group</a>, 
+                <a href="http://www.mdk-group.ru" target="_blank">MDK Group</a>
+            </p>
+            <p><strong>Обязанности и достижения:</strong></p>
+            <ul>
+                <li>Управление проектами приобретения земельных активов в Московской области.</li>
+                <li>Покупка промышленных предприятий и коммерческой недвижимости в Москве, МО и других регионах России.</li>
+                <li>Финансовое обоснование инвестиционных проектов.</li>
+                <li>Формирование бюджетов и управленческой отчетности.</li>
+                <li>Взаимодействие с государственными структурами и правоохранительными органами.</li>
+                <li>Работа с судебными и исполнительными органами власти.</li>
+                <li>Взаимодействие со СМИ и общественностью.</li>
+                <li>Проведение переговоров с собственниками и руководителями предприятий.</li>
+                <li>Разработка юридических и финансовых схем сделок.</li>
+                <li>Согласование сделок с акционерами холдинга.</li>
+                <li>Управление инвестиционными бюджетами до 15 млн. у.е.</li>
+                <li>Реструктуризация приобретенных компаний.</li>
+                <li>Управление коллективами до 5 000 человек и производственными процессами.</li>
+                <li>Реализация 40 проектов с общим финансовым результатом более 3 млрд. у.е.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="education-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('education-modal')">&times;</span>
+            <h2>ОБРАЗОВАНИЕ</h2>
+            
+            <h3>Академия народного хозяйства при Правительстве РФ</h3>
+            <p><strong>Период:</strong> 2008 — 2009</p>
+            <p><strong>Программа:</strong> Executive MBA "Евроменеджмент - МВА для руководителей"</p>
+            <p><strong>Факультет:</strong> Высшая Школа Корпоративного Управления</p>
+            <p><strong>Ключевые курсы:</strong></p>
+            <ul>
+                <li>Аутсорсинг и делегирование полномочий в деятельности компаний</li>
+                <li>Стратегический менеджмент</li>
+                <li>Корпоративные финансы</li>
+                <li>Управление проектами</li>
+            </ul>
+            
+            <h3>Российский институт социальных связей</h3>
+            <p><strong>Период:</strong> 1994 — 1996</p>
+            <p><strong>Специальность:</strong> «Менеджмент», Специалист по управлению финансами</p>
+            
+            <h3>Московский институт народного хозяйства им. Г.В. Плеханова</h3>
+            <p><strong>Период:</strong> 1990 — 1992</p>
+            <p><strong>Факультет:</strong> Общеэкономический</p>
+            
+            <h3>Языковые навыки</h3>
+            <p>English - conversational level</p>
+        </div>
+    </div>
+
+    <div id="footer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('footer-modal')">&times;</span>
+            <h2>Контактная информация</h2>
+            <p>Для связи со мной используйте следующие контакты:</p>
+            <ul>
+                <li><i class="fas fa-phone"></i> Телефон: +7 916 237 20 80</li>
+                <li><i class="fas fa-envelope"></i> Email: grigorov1@yandex.ru</li>
+                <li><i class="fas fa-map-marker-alt"></i> Местоположение: Москва, Россия</li>
+            </ul>
+            <p>© 2025 Григоров Алексей. Все права защищены.</p>
+        </div>
+    </div>
+
+    <script>
+        // Функция для открытия модального окна
+        function openModal(modalId) {
+            event.stopPropagation(); // Останавливаем всплытие события
+            document.getElementById(modalId).style.display = "block";
+            document.body.style.overflow = "hidden"; // Запрещаем прокрутку страницы
+        }
+        
+        // Функция для закрытия модального окна
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            document.body.style.overflow = "auto"; // Возвращаем прокрутку страницы
+        }
+        
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            if (event.target.className === "modal") {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+        
+        // Анимация появления секций при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedSections = document.querySelectorAll('.animated-section');
+            
+            animatedSections.forEach(section => {
+                section.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
